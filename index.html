@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Pandatry (UltimatePantryTracker)</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem;
+         line-height: 1.6; color: #1b2b1f; background: #f8faf3; }
+  h1 { font-size: 1.7rem; border-bottom: 2px solid #3c6842; padding-bottom: .4rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; color: #2d4e32; }
+  h3 { font-size: 1.05rem; margin-top: 1.5rem; }
+  a { color: #3c6842; }
+  code { background: #e6efe4; padding: .1rem .3rem; border-radius: 4px; }
+  li { margin: .3rem 0; }
+  footer { margin-top: 3rem; font-size: .85rem; color: #5a6b5d;
+            border-top: 1px solid #cfdccb; padding-top: .8rem; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — Pandatry (UltimatePantryTracker)</h1>
+<p><strong>Last updated:</strong> 2026-12-18</p>
+<p>Pandatry (<code>com.pandatry</code>) is a local-first Android app for</p>
+<p>tracking household pantry items, expiry dates, shopping lists, and recipes. This</p>
+<p>policy describes what data the app stores, when data leaves your device, and how</p>
+<p>device permissions are used.</p>
+<h2>Summary</h2>
+<ul>
+<li><strong>No account or sign-in.</strong> The developer does not operate a server or collect</li>
+</ul>
+<p>or store your personal data.</p>
+<ul>
+<li><strong>No tracking, analytics, crash-reporting SDKs, ads, or third-party login.</strong></li>
+<li><strong>Local-first storage.</strong> Your pantry, shopping list, recipes, cook/waste logs,</li>
+</ul>
+<p>and preferences are stored on your device.</p>
+<ul>
+<li><strong>User-controlled export.</strong> Backup export writes a local JSON file to a</li>
+</ul>
+<p>location you choose; the app never uploads it.</p>
+<ul>
+<li><strong>Limited network use.</strong> Internet access is used only to query two public</li>
+</ul>
+<p>food/recipe APIs (Open Food Facts and TheMealDB) as described below.</p>
+<h2>Data Stored on Your Device</h2>
+<p>Everything you enter in the app is stored locally in an on-device SQLite/Room</p>
+<p>database and Android <code>SharedPreferences</code>:</p>
+<ul>
+<li><strong>Pantry items</strong> (names, categories, quantities, units, expiry dates, and</li>
+</ul>
+<p>optional scanned barcode numbers)</p>
+<ul>
+<li><strong>Shopping list items</strong></li>
+<li><strong>Recipes</strong> (recipes you create manually and recipes you choose to import)</li>
+<li><strong>Usage history</strong> (local logs of cooked recipes and discarded items)</li>
+<li><strong>Barcode lookup cache</strong> (product name, brand, and mapped category returned by</li>
+</ul>
+<p>Open Food Facts, saved on-device so re-scanning works offline)</p>
+<ul>
+<li><strong>App preferences</strong> (theme mode and daily expiry notification settings)</li>
+</ul>
+<h3>Deletion and Device Backups</h3>
+<p>Deleting items inside the app removes them from view (entries are kept as local</p>
+<p>tombstones to support undo and future offline-first sync). You can permanently</p>
+<p>erase all app data at any time by clearing the app's storage in Android</p>
+<p>Settings or uninstalling the app.</p>
+<p><strong>Backup export.</strong> The Backup section in Settings writes a JSON copy of your</p>
+<p>pantry, shopping list, and recipes to a file at a location you pick in the</p>
+<p>system file picker. The app never transmits that file anywhere; it stays</p>
+<p>wherever you save it, under your control.</p>
+<p>Because Android's standard Auto Backup (<code>allowBackup</code>) is enabled, if you have</p>
+<p>Google Backup enabled on your device, Android may back up your local app data to</p>
+<p>your own Google account under Google's privacy policy. You can manage or disable</p>
+<p>device backups in your Android system settings.</p>
+<h2>What Leaves Your Device (and When)</h2>
+<p>The app has no developer-hosted backend. Network requests are made over HTTPS</p>
+<p>only to the two third-party services below. As with any web request, these</p>
+<p>services receive standard HTTP connection metadata (such as your IP address and</p>
+<p>default HTTP headers).</p>
+<h3>1. Open Food Facts (Barcode Product Lookups)</h3>
+<ul>
+<li><strong>When:</strong> Only when you scan a barcode that is not already in your pantry and</li>
+</ul>
+<p>not already stored in the on-device barcode cache.</p>
+<ul>
+<li><strong>Endpoint:</strong> <code>https://world.openfoodfacts.org/api/v2/product/{barcode}.json</code></li>
+<li><strong>Data sent:</strong> Only the scanned barcode number. No account ID, device ID, or</li>
+</ul>
+<p>other pantry data is sent.</p>
+<ul>
+<li><strong>Caching:</strong> Returned product details (product name, brand, and mapped</li>
+</ul>
+<p>category) are cached locally on your device so subsequent scans of the same</p>
+<p>barcode do not contact Open Food Facts again.</p>
+<ul>
+<li><strong>Third-party policy:</strong> Requests are subject to the</li>
+</ul>
+<p><a href="https://world.openfoodfacts.org/privacy">Open Food Facts Privacy Policy</a>.</p>
+<h3>2. TheMealDB (Recipe Search, Suggestions, and Import)</h3>
+<ul>
+<li><strong>When and what is sent:</strong></li>
+<li><strong>Recipe search:</strong> When you search for a recipe in the import sheet, the</li>
+</ul>
+<p>meal name you type is sent to</p>
+<p><code>https://www.themealdb.com/api/json/v1/.../search.php?s={query}</code>.</p>
+<ul>
+<li><strong>Pantry-based recipe suggestions:</strong> When you open the <strong>Recipes</strong> tab while</li>
+</ul>
+<p>your pantry has items (or tap Shuffle on the <em>Suggested for you</em> card), the</p>
+<p>app selects up to three active pantry items (prioritizing items expiring</p>
+<p>soon and proteins) and queries</p>
+<p><code>https://www.themealdb.com/api/json/v1/.../filter.php?i={ingredient}</code> using</p>
+<p>the item name (and up to three of its longest words) to find matching meal</p>
+<p>ideas. No quantities, expiry dates, or other pantry details are sent.</p>
+<ul>
+<li><strong>Recipe preview and import:</strong> When you preview or import a suggested meal,</li>
+</ul>
+<p>its TheMealDB meal ID is sent to</p>
+<p><code>https://www.themealdb.com/api/json/v1/.../lookup.php?i={idMeal}</code> to fetch</p>
+<p>the full ingredients and instructions.</p>
+<ul>
+<li><strong>Storage:</strong> Imported recipes are saved locally on your device.</li>
+<li><strong>External links:</strong> Tapping the <em>From TheMealDB</em> link on a recipe opens that</li>
+</ul>
+<p>meal's webpage (<code>https://www.themealdb.com/meal/{idMeal}</code>) in your device's</p>
+<p>web browser.</p>
+<h2>Permissions and On-Device Services</h2>
+<ul>
+<li><strong>Camera (<code>CAMERA</code>, optional):</strong> Used only while the barcode scanner screen is</li>
+</ul>
+<p>open. Camera frames are processed on-device using Android CameraX and Google</p>
+<p>ML Kit Barcode Scanning (bundled on-device model). The app does not save or</p>
+<p>upload photos, video, or camera frames. Note that Google's ML Kit library may</p>
+<p>collect aggregated SDK diagnostic/usage metrics under</p>
+<p><a href="https://policies.google.com/privacy">Google's Privacy Policy</a> (never camera</p>
+<p>images or barcode contents).</p>
+<ul>
+<li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, optional):</strong> Used only to show a local</li>
+</ul>
+<p>daily summary of expired or expiring-soon items. Checks are scheduled entirely</p>
+<p>on-device with Android WorkManager; no push notification service is used.</p>
+<ul>
+<li><strong>Internet (<code>INTERNET</code>):</strong> Used exclusively for the Open Food Facts and</li>
+</ul>
+<p>TheMealDB HTTPS requests described above.</p>
+<h2>No Tracking, Analytics, or Advertising</h2>
+<p>Pandatry does not include advertising SDKs, analytics SDKs, crash-reporting</p>
+<p>services, or cross-app tracking. We do not sell, rent, or share personal data.</p>
+<h2>Children's Privacy</h2>
+<p>Pandatry is a general-audience household utility and is not directed to children</p>
+<p>under 13 (or the equivalent minimum age in your jurisdiction). Because the app</p>
+<p>requires no account and does not collect personal information on developer</p>
+<p>servers, we do not knowingly collect personal information from children.</p>
+<h2>Third-Party Data Attributions</h2>
+<ul>
+<li><strong>Open Food Facts:</strong> Product data © Open Food Facts contributors, licensed</li>
+</ul>
+<p>under the</p>
+<p><a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a></p>
+<p>(<a href="https://world.openfoodfacts.org">world.openfoodfacts.org</a>).</p>
+<ul>
+<li><strong>TheMealDB:</strong> Recipe data © TheMealDB, licensed under</li>
+</ul>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a></p>
+<p>(<a href="https://www.themealdb.com">www.themealdb.com</a>).</p>
+<h2>Changes to This Policy</h2>
+<p>If the app's data practices change (for example, if optional cloud sync is added</p>
+<p>in a future release), this policy will be updated and the "Last updated" date at</p>
+<p>the top will be revised.</p>
+<h2>Contact</h2>
+<p>If you have questions about this privacy policy, contact the developer at:</p>
+<ul>
+<li><strong>Developer / Contact:</strong> <code>[Developer Name — contact@example.com]</code> <em>(placeholder — replace before publishing)</em></li>
+</ul>
+<footer>Source: <a href="https://github.com/codystuart/UltimatePantryTracker">UltimatePantryTracker</a>
+(docs/privacy-policy.md). Pandatry is a local-first Android pantry app
+(com.pandatry) with no developer-operated server.</footer>
+</body>
+</html>
