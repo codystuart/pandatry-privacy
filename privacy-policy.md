@@ -1,6 +1,6 @@
 # Privacy Policy — Pandatry (UltimatePantryTracker)
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-21
 
 Pandatry (`com.pandatry`) is a local-first Android app for
 tracking household pantry items, expiry dates, shopping lists, and recipes. This
@@ -139,4 +139,4 @@ the top will be revised.
 
 If you have questions about this privacy policy, contact the developer at:
 
-- **Developer / Contact:** `[Developer Name — contact@example.com]` *(placeholder — replace before publishing)*
+- **Developer / Contact:** Cody Stuart — Codystuart1996@gmail.com
